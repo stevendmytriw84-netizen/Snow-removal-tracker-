@@ -102,6 +102,16 @@ function render(){
 window.setStatus=(id,status)=>{const h=houses.find(x=>x.id===id);if(h){h.status=status;h.updated=new Date().toISOString();save()}};
 window.focusHouse=id=>{const h=houses.find(x=>x.id===id);if(h){map.setView([h.lat,h.lng],18);markers[id]?.openPopup()}};
 window.editHouse=id=>{const h=houses.find(x=>x.id===id);if(!h)return;editingId=id;pending={lat:h.lat,lng:h.lng};document.getElementById('formTitle').textContent='Edit customer house';document.getElementById('name').value=h.name;document.getElementById('address').value=h.address||'';document.getElementById('form').classList.add('show');document.getElementById('name').focus()};
+window.deleteHouse=id=>{
+  const h=houses.find(x=>x.id===id);
+  if(!h)return;
+
+  if(confirm('Are you sure you want to remove '+h.name+'?')){
+    houses=houses.filter(x=>x.id!==id);
+    save();
+  }
+};
+
 function openForm(lat,lng){editingId=null;pending={lat,lng};document.getElementById('formTitle').textContent='Add customer house';document.getElementById('name').value='';document.getElementById('address').value='';document.getElementById('form').classList.add('show');document.getElementById('name').focus()}
 map.on('click',e=>openForm(e.latlng.lat,e.latlng.lng));
 document.getElementById('addBtn').onclick=()=>{document.getElementById('formTitle').textContent='Add customer house';pending=null;editingId=null;document.getElementById('name').value='';document.getElementById('address').value='';document.getElementById('form').classList.add('show');alert('Tap the exact house location on the satellite map to place its pin, then enter the customer name.')};
@@ -119,7 +129,7 @@ function download(name,data,type){const a=document.createElement('a');const u=UR
 document.getElementById('resetBtn').onclick=()=>{if(confirm('Set every customer back to Not done for the next snowfall? This keeps all house pins and names.')){houses.forEach(h=>h.status='todo');save()}};
 document.getElementById('importBtn').onclick=()=>document.getElementById('fileInput').click();
 document.getElementById('fileInput').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());const incoming=Array.isArray(obj)?obj:obj.houses;if(!Array.isArray(incoming))throw Error();if(confirm('Replace the current house list with '+incoming.length+' imported houses?')){houses=incoming;save()}}catch(err){alert('That backup file could not be read.')}e.target.value=''};
-render();
+render();<button class="danger" onclick="deleteHouse('${h.id}')">Remove House</button>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 }
