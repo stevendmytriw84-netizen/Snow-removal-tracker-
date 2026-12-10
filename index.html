@@ -105,13 +105,6 @@ window.editHouse=id=>{const h=houses.find(x=>x.id===id);if(!h)return;editingId=i
 window.deleteHouse=id=>{
   const h=houses.find(x=>x.id===id);
   if(!h)return;
-
-  if(confirm('Are you sure you want to remove '+h.name+'?')){
-    houses=houses.filter(x=>x.id!==id);
-    save();
-  }
-};
-
 function openForm(lat,lng){editingId=null;pending={lat,lng};document.getElementById('formTitle').textContent='Add customer house';document.getElementById('name').value='';document.getElementById('address').value='';document.getElementById('form').classList.add('show');document.getElementById('name').focus()}
 map.on('click',e=>openForm(e.latlng.lat,e.latlng.lng));
 document.getElementById('addBtn').onclick=()=>{document.getElementById('formTitle').textContent='Add customer house';pending=null;editingId=null;document.getElementById('name').value='';document.getElementById('address').value='';document.getElementById('form').classList.add('show');alert('Tap the exact house location on the satellite map to place its pin, then enter the customer name.')};
